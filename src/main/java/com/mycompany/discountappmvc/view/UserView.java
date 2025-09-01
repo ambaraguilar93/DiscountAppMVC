@@ -15,6 +15,8 @@ public class UserView {
 	public void mostrarMenuUsuario() {
 		System.out.println("\n=== REGISTRO DE USUARIOS ===\n");
 		System.out.println("1. Registrese");
+		System.out.println("2. Salir");
+		System.out.println("Ingrese opcion: ");
 	}
 
 	public int leerOpcion() {
@@ -45,7 +47,7 @@ public class UserView {
 				System.out.println("El RUT debe cumplir el formato solicitado (ej: 12.345.678-K).");
 				continue;
 			}
-			break; // si llegas aquí, el RUT es válido
+			break;
 
 		} while (true);
 

@@ -14,8 +14,9 @@ public class UserController {
 		this.userView = userView;
 	}
 
-	public void iniciarMenuUser() {
+	public boolean iniciarMenuUser() {
 		boolean continuar = true;
+		boolean salir = false;
 
 		while (continuar) {
 			userView.mostrarMenuUsuario();
@@ -28,11 +29,18 @@ public class UserController {
 					continuar = false;
 					break;
 
+				case 2:
+					salir = true;
+					continuar = false;
+					System.out.println("Saliendo de app..");
+					break;
+
 				default:
 					System.out.println("Opcion seleccionada no es valida.");
 					break;
 			}
 		}
+		return salir;
 	}
 
 	public boolean validateData(User user) {

@@ -26,7 +26,8 @@ public class ProductView {
 		System.out.println("2. Eliminar producto");
 		System.out.println("3. Ver productos");
 		System.out.println("4. Ver Commands");
-		System.out.println("5. Salir del menu producto");
+		System.out.println("5. Finalizar Compra");
+		System.out.println("6. Volver a Menu Usuario");
 		System.out.println("Seleccione una opcion: ");
 	}
 
@@ -54,7 +55,7 @@ public class ProductView {
 			System.out.println("2. Pantalones");
 			System.out.println("3. Zapatos");
 			System.out.println("4. Chalecos");
-			System.out.println("5. Terminar compra");
+			// System.out.println("5. Terminar compra");
 
 			System.out.println("\nSeleccione un producto de la lista: ");
 

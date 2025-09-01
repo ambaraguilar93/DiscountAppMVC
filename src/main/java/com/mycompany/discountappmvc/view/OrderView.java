@@ -17,8 +17,10 @@ public class OrderView {
 
 	public void mostrarMenuPedido() {
 		System.out.println("=== MENU PEDIDO ===");
-		System.out.println("1. Ver mis pedidos");
-		System.out.println("2. Salir");
+		System.out.println("1. Confirmar Compra");
+		System.out.println("2. Mostrar pedidos");
+		System.out.println("3. Volver a Menu Pedido");
+		System.out.println("4. Salir");
 		System.out.println("Seleccione una opcion: ");
 	}
 
@@ -48,11 +50,19 @@ public class OrderView {
 	}
 
 	public void mostrarPedido(List<Order> orders) {
+		if (orders.isEmpty()) {
+			System.out.println("No hay pedidos confirmados.");
+		}
 		System.out.println("=== LISTA DE PEDIDOS FINALIZADOS ===");
 
 		for (Order order : orders) {
 			System.out.println(order.toString());
 		}
+	}
+
+	public void salir() {
+		System.out.println("Gracias por usar nuestro servicio.");
+		System.out.println("Saliendo del sistema.");
 	}
 
 }

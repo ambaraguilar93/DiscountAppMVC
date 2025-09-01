@@ -28,8 +28,9 @@ public class OrderController {
 		this.productRepository = productRepository;
 	}
 
-	public void iniciarMenuOrder() {
+	public boolean iniciarMenuOrder() {
 		boolean continuar = true;
+		boolean volverPedido = false;
 
 		while (continuar) {
 			orderView.mostrarMenuPedido();
@@ -45,10 +46,22 @@ public class OrderController {
 					mostrarPedido();
 					break;
 
+				case 3:
+					volverPedido = true;
+					continuar = false;
+					break;
+
+				case 4:
+					finalizarApp();
+					continuar = false;
+					continue;
+
 				default:
+					System.out.println("Entrada invalida, ingrese otra opcion.");
 					break;
 			}
 		}
+		return volverPedido;
 	}
 
 	private void solicitarAgregarPedidos() {
@@ -65,6 +78,10 @@ public class OrderController {
 
 		orderView.mostrarPedido(orders);
 
+	}
+
+	private void finalizarApp() {
+		orderView.salir();
 	}
 
 }

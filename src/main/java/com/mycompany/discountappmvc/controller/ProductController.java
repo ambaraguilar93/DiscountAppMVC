@@ -26,8 +26,9 @@ public class ProductController {
 		this.inputHandler = new InputHandler();
 	}
 
-	public void iniciarMenuProducto() {
+	public boolean iniciarMenuProducto() {
 		boolean continuar = true;
+		boolean volver = false;
 
 		while (continuar) {
 			productView.mostrarMenuProducto();
@@ -55,11 +56,17 @@ public class ProductController {
 					continuar = false;
 					break;
 
+				case 6:
+					volver = true;
+					continuar = false;
+					break;
+
 				default:
 					System.out.println("Opcion invalida, ingrese una otra opcion.");
 					break;
 			}
 		}
+		return volver;
 	}
 
 	public boolean validateData(Product product) {

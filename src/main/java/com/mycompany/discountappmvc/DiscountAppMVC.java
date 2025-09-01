@@ -37,8 +37,27 @@ public class DiscountAppMVC {
         OrderController controladorOrder = new OrderController(vistaOrder, modeloOrder, modeloProducto,
                 modeloUser);
 
-        controladorUser.iniciarMenuUser();
-        controladorProduct.iniciarMenuProducto();
-        controladorOrder.iniciarMenuOrder();
+        boolean salirApp = true;
+        do {
+            boolean salir = controladorUser.iniciarMenuUser();
+            if (salir) {
+                salirApp = true;
+                return;
+            }
+
+            boolean volverMenu = false;
+            do {
+                boolean volverUser = controladorProduct.iniciarMenuProducto();
+                if (volverUser) {
+                    continue;
+                }
+
+                boolean volverPedido = controladorOrder.iniciarMenuOrder();
+                if (volverPedido) {
+                    volverMenu = true;
+                }
+            } while (volverMenu);
+
+        } while (salirApp);
     }
 }
